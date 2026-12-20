@@ -22,7 +22,7 @@
 .p-quadro button{position:absolute;width:16px;height:16px;translate:-50% -50%;border-radius:50%;border:2px solid #fff;background:#2c2416;padding:0;cursor:pointer;box-shadow:0 1px 4px rgba(44,36,22,.5);color:#fff}
 .p-quadro button::after{content:"";position:absolute;inset:-8px;border-radius:50%}
 .p-quadro button.ativo{background:#9b7b5a;z-index:2;width:20px;height:20px}.p-quadro button:focus-visible{outline:3px solid var(--v-cor,#7d6045)}
-.p-radar{position:absolute;width:110px;height:110px;pointer-events:none;background:conic-gradient(from -38deg,rgba(44,36,22,.85) 76deg,transparent 76deg);border-radius:50%;-webkit-mask:radial-gradient(circle,#000 25%,transparent 71%);mask:radial-gradient(circle,#000 25%,transparent 71%)}
+.p-radar{position:absolute;width:110px;height:110px;pointer-events:none;background:conic-gradient(from -38deg,rgba(224,112,28,.95) 76deg,transparent 76deg);border-radius:50%;-webkit-mask:radial-gradient(circle,#000 25%,transparent 71%);mask:radial-gradient(circle,#000 25%,transparent 71%)}
 @media (prefers-reduced-motion:reduce){.v-carregando::after{animation:none;background:var(--v-luz,#d9bd9a)}}
 
 .v-marco{position:absolute;left:0;top:0;width:0;height:0;padding:0;border:0;background:none;color:#fff;pointer-events:auto;cursor:pointer;font:600 14px/1 Inter,system-ui,-apple-system,sans-serif;outline:none}
@@ -49,6 +49,9 @@
 .v-limpo .v-seta,.v-limpo .v-marco,.v-limpo .v-rotulo,.v-limpo .v-ponto,.v-passeio .v-camada>*,.v-passeio>svg>*{visibility:hidden}
 @media (prefers-reduced-motion:reduce){.v-ponto::before,.v-ponto>svg,.v-ponto>b{animation:none!important}}
 
+.v-som{z-index:1}.p-ondas{position:absolute;inset:0;overflow:hidden;border-radius:6px;pointer-events:none}.p-ondas i{position:absolute;aspect-ratio:1;translate:-50% -50%;border-radius:50%;border:2px solid rgba(180,85,28,.8);background:radial-gradient(circle,rgba(214,110,40,.6),rgba(214,110,40,.12) 70%)}.p-ondas i.sel{border:3px solid #b4551c;background:radial-gradient(circle,rgba(214,110,40,.85),rgba(214,110,40,.28) 70%)}
+.p-nome{margin:7px 2px 0;font-size:13px;font-weight:600;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
 :root{--v-cor:#7d6045;--v-luz:#d9bd9a;--cor2:#6a5139;--tinta:#2c2416;--fraco:#6b5a45;--papel:#f5f0e8;--vidro:rgba(245,240,232,.94);--escuro:#2c2416;--foto:#ddd3c4;--letra:Inter,system-ui,-apple-system,sans-serif}
 [data-tema=grafite]{--v-cor:#a8743c;--v-luz:#e7c08f;--cor2:#8f612f;--tinta:#f4f1ec;--fraco:#c3bcb1;--papel:#24262a;--vidro:rgba(30,32,36,.9);--escuro:#17181b;--foto:#3a3d43}
 [data-tema=grafite] #logo{filter:invert(1)}
@@ -57,7 +60,7 @@
 #palco{position:fixed;inset:0}[hidden]{display:none!important}
 .ui{position:fixed;z-index:5}.vidro{background:var(--vidro);border-radius:12px;box-shadow:0 2px 14px rgba(44,36,22,.22)}
 button,a{font:inherit;color:inherit}button:focus-visible,a:focus-visible{outline:3px solid var(--v-cor);outline-offset:2px}
-#marca{left:max(16px,env(safe-area-inset-left));top:max(16px,env(safe-area-inset-top));padding:10px 16px;display:flex;align-items:center;gap:14px;max-width:calc(100vw - 130px)}
+#marca{left:max(16px,env(safe-area-inset-left));top:max(16px,env(safe-area-inset-top));padding:10px 16px;display:flex;align-items:center;gap:14px;max-width:calc(100vw - 188px)}body:has(#bSom:not([hidden])) #marca{max-width:calc(100vw - 240px)}
 #marca img{height:42px;width:auto}#marca div{min-width:0}#marca strong{display:block;font-size:15px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#marca span{font-size:13px;color:var(--fraco);display:block;line-height:1.35}
 #botoes{right:max(16px,env(safe-area-inset-right));top:max(16px,env(safe-area-inset-top));display:flex;gap:8px}
 .ic{width:44px;height:44px;border:0;display:grid;place-items:center;cursor:pointer;border-radius:12px}.ic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.ic.on .sem,#bSom:not(.on) .com{display:none}.ic.on{background:var(--v-cor);color:#fff}
@@ -67,13 +70,13 @@ button,a{font:inherit;color:inherit}button:focus-visible,a:focus-visible{outline
 #fita img{display:block;width:118px;height:66px;object-fit:cover;border-radius:8px;background:var(--foto)}#fita span{display:block;font-size:12.5px;line-height:1.3;padding:5px 2px 1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #fita .on img{box-shadow:0 0 0 3px var(--v-cor)}#fita .on span{font-weight:700}
 #zap{margin-left:auto;flex:none;background:var(--v-cor);color:#fff;text-decoration:none;font-weight:600;padding:13px 20px;border-radius:12px;white-space:nowrap}#zap:hover{background:var(--cor2)}
-#mapa{right:max(16px,env(safe-area-inset-right));top:calc(72px + env(safe-area-inset-top));width:min(230px,calc((100dvh - 290px)*var(--prop,1)));min-width:120px;padding:8px}
+#mapa{right:max(16px,env(safe-area-inset-right));top:calc(72px + env(safe-area-inset-top));width:min(260px,calc((100dvh - 320px)*var(--prop,1)));min-width:120px;padding:8px}#mapa .p-quadro button{width:22px;height:22px;font:700 11px/1 var(--letra)}#mapa .p-quadro button::after{inset:-3px}
 #cartao{border:0;padding:0;width:min(560px,calc(100vw - 32px));max-height:calc(100dvh - 48px);color:var(--tinta);background:var(--papel);border-radius:14px;overflow:auto}#cartao::backdrop{background:rgba(44,36,22,.6)}
 #cartao .m img,#cartao .m iframe{display:block;width:100%;border:0}#cartao .m iframe{aspect-ratio:16/9}#cartao .t{padding:22px 24px 24px}#cartao h2{margin:0 40px 8px 0;font-size:21px;line-height:1.25}#cartao p{margin:0;white-space:pre-wrap}#cartao a{display:inline-block;margin-top:16px;background:var(--v-cor);color:#fff;padding:11px 18px;border-radius:10px;text-decoration:none;font-weight:600}
 #fechar{position:absolute;right:10px;top:10px;background:var(--vidro)}
 #recado{left:50%;bottom:150px;translate:-50% 0;padding:12px 18px}
-@media(max-width:720px),(max-height:480px){#fita button,#fita img{width:88px}#fita img{height:50px}#fita{flex:1}#pe{flex-wrap:wrap-reverse}#fita{order:2;flex-basis:100%}#marca img{display:none}#zap{order:1;padding:12px 16px}#mapa{width:min(190px,calc((100dvh - 310px)*var(--prop,1)))}}
-@media(max-height:480px){#pe{flex-wrap:nowrap}#fita{flex-basis:0}#fita img{height:40px}#mapa{width:min(150px,calc((100dvh - 180px)*var(--prop,1)))}}
+@media(max-width:720px),(max-height:480px){#fita button,#fita img{width:88px}#fita img{height:50px}#fita{flex:1}#pe{flex-wrap:wrap-reverse}#fita{order:2;flex-basis:100%}#marca img{display:none}#zap{order:1;padding:12px 16px}#mapa{width:min(230px,calc((100dvh - 340px)*var(--prop,1)))}}
+@media(max-height:480px){#pe{flex-wrap:nowrap}#fita{flex-basis:0}#fita img{height:40px}#mapa{width:min(170px,calc((100dvh - 200px)*var(--prop,1)))}#mapa .p-quadro button{width:17px;height:17px;font-size:9px}}
 #recado{display:flex;gap:14px;align-items:center;width:max-content;max-width:calc(100vw - 32px);margin:0}#recado button{flex:none;border:0;border-radius:9px;background:var(--v-cor);color:#fff;font-weight:600;padding:11px 16px;min-height:44px;cursor:pointer}
 #passeio{flex:none;display:flex;align-items:center;gap:10px;border:0;cursor:pointer;background:var(--v-cor);color:#fff;font-weight:600;padding:13px 20px 13px 14px;border-radius:12px;white-space:nowrap}#passeio:hover{background:var(--cor2)}#passeio svg{width:20px;height:20px;fill:currentColor}
 #zap+#passeio,#passeio+#zap{margin-left:0}#pe .vao{flex:1 0 0;pointer-events:none}
@@ -97,7 +100,7 @@ button,a{font:inherit;color:inherit}button:focus-visible,a:focus-visible{outline
 <div id="guia" class="ui" hidden><p id="frase" class="vidro" aria-live="polite" hidden></p><div id="toca" class="vidro"><button class="ic" id="gAntes" aria-label="Parada anterior" title="Parada anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="ic" id="gToca"></button><button class="ic" id="gDepois" aria-label="Próxima parada" title="Próxima parada"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><span id="conta"></span><button class="ic" id="gSai" aria-label="Sair do passeio" title="Sair do passeio"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button><hr></div></div>
 <div id="recado" class="ui vidro" role="alert" hidden><span></span><button type="button">Tentar de novo</button></div>
 <dialog id="cartao"><div class="m"></div><div class="t"><h2></h2><p></p><a target="_blank" rel="noopener" hidden>Abrir</a></div><button id="fechar" class="ic" aria-label="Fechar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></dialog>
-<script>window.TOUR_ARQUIVOS=null;const DADOS={"tour":{"nome":"Zabaleta Milano Final 03","inicial":"c5","planta":{"arquivo":"midia/planta-final-03-p42-5dba98f5.jpg","w":2356,"h":2356},"config":{"whatsapp":"","mensagem":"","autogiro":false,"logo":true,"menu":false,"alturaCamera":1.6,"estiloSeta":"frente","passagem":"caminhar"},"cenas":[{"id":"c5","nome":"Cozinha Gourmet Final03 R2 Refinada V4","arquivo":"panos/c5.jpg","w":2560,"h":1280,"norte":116.6,"vista":{"yaw":-100.1,"pitch":-9.106,"fov":110},"planta":{"x":0.507,"y":0.688},"setas":[{"id":"s1","para":"c8","yaw":153.9,"dist":3,"alt":1.005},{"id":"s2","para":"c18","yaw":-134,"dist":3.5,"alt":1.104},{"id":"s3","para":"c6","yaw":-0.1,"dist":3.5,"alt":1.081},{"id":"s4","para":"c9","yaw":-50.7,"dist":8,"alt":0.431}],"pontos":[],"previa":"panos/c5-1k.jpg"},{"id":"c18","nome":"Sala Integrada Final03 R2 Refinada V4","arquivo":"panos/c18.jpg","w":2560,"h":1280,"norte":111.5,"vista":{"yaw":-40,"pitch":-8,"fov":110},"planta":{"x":0.336,"y":0.455},"setas":[{"id":"s1","para":"c5","yaw":28.4,"dist":5,"alt":1.023},{"id":"s2","para":"c17","yaw":-105,"dist":2.5,"alt":1.123},{"id":"s3","para":"c6","yaw":11.6,"dist":12,"alt":1.047}],"pontos":[],"previa":"panos/c18-1k.jpg"},{"id":"c6","nome":"Eletrodomesticos Final03 R2 Refinada V4","arquivo":"panos/c6.jpg","w":2560,"h":1280,"norte":76.7,"vista":{"yaw":-20,"pitch":-8,"fov":110},"planta":{"x":0.481,"y":0.776},"setas":[{"id":"s1","para":"c5","yaw":-106.4,"dist":2.5,"alt":0.964},{"id":"s2","para":"c7","yaw":139.3,"dist":3.5,"alt":0.634},{"id":"s3","para":"c18","yaw":-93.4,"dist":12,"alt":0.578}],"pontos":[],"previa":"panos/c6-1k.jpg"},{"id":"c7","nome":"Lavanderia Final03 R2 Refinada V4","arquivo":"panos/c7.jpg","w":2560,"h":1280,"norte":168.7,"vista":{"yaw":0,"pitch":-8,"fov":110},"planta":{"x":0.481,"y":0.911},"setas":[{"id":"s1","para":"c6","yaw":-168.7,"dist":2.5,"alt":0.914}],"pontos":[],"previa":"panos/c7-1k.jpg"},{"id":"c17","nome":"Varanda Mesa Final03 R2 Refinada V4","arquivo":"panos/c17.jpg","w":2560,"h":1280,"norte":-122.2,"vista":{"yaw":20,"pitch":-8,"fov":110},"planta":{"x":0.238,"y":0.29},"setas":[{"id":"s1","para":"c18","yaw":-51.4,"dist":2.5,"alt":1.111},{"id":"s2","para":"c10","yaw":175.1,"dist":7.96}],"pontos":[],"previa":"panos/c17-1k.jpg"},{"id":"c8","nome":"Lavabo Final03 R2 Refinada V4","arquivo":"panos/c8.jpg","w":2560,"h":1280,"norte":172.1,"vista":{"yaw":0,"pitch":-8,"fov":110},"planta":{"x":0.212,"y":0.668},"setas":[{"id":"s1","para":"c5","yaw":-78.2,"dist":1.5,"alt":0.844}],"pontos":[],"previa":"panos/c8-1k.jpg"},{"id":"c9","nome":"Circulacao Final03 R2 Refinada V4","arquivo":"panos/c9.jpg","w":2560,"h":1280,"norte":29.5,"vista":{"yaw":0,"pitch":-8,"fov":110},"planta":{"x":0.595,"y":0.445},"setas":[{"id":"s1","para":"c5","yaw":-175,"dist":4},{"id":"s2","para":"c10","yaw":-22,"dist":3},{"id":"s3","para":"c15","yaw":25,"dist":3},{"id":"s4","para":"c13","yaw":2.7,"dist":5,"alt":0.872}],"pontos":[],"previa":"panos/c9-1k.jpg"},{"id":"c10","nome":"Suíte 01 Final03 R2 Refinada V4","arquivo":"panos/c10.jpg","w":2560,"h":1280,"norte":-20.7,"vista":{"yaw":5,"pitch":-8,"fov":110},"planta":{"x":0.45,"y":0.29},"setas":[{"id":"s1","para":"c9","yaw":142.4,"dist":4,"alt":0.956},{"id":"s2","para":"c11","yaw":123.5,"dist":2.5,"alt":1.057},{"id":"s3","para":"c17","yaw":-37.3,"dist":11.369,"alt":0.1}],"pontos":[],"previa":"panos/c10-1k.jpg"},{"id":"c11","nome":"Banho 01 Final03 R2 Refinada V4","arquivo":"panos/c11.jpg","w":2560,"h":1280,"norte":132.5,"vista":{"yaw":10,"pitch":-8,"fov":110},"planta":{"x":0.575,"y":0.357},"setas":[{"id":"s1","para":"c10","yaw":165.7,"dist":2,"alt":0.797}],"pontos":[],"previa":"panos/c11-1k.jpg"},{"id":"c12","nome":"Suíte Master Final03 R2 Refinada V4","arquivo":"panos/c12.jpg","w":2560,"h":1280,"norte":4.4,"vista":{"yaw":15,"pitch":-8,"fov":110},"planta":{"x":0.585,"y":0.15},"setas":[{"id":"s1","para":"c13","yaw":136.4,"dist":4,"alt":1.128}],"pontos":[],"previa":"panos/c12-1k.jpg"},{"id":"c13","nome":"Closet Final03 R2 Refinada V4","arquivo":"panos/c13.jpg","w":2560,"h":1280,"norte":63,"vista":{"yaw":10,"pitch":-8,"fov":110},"planta":{"x":0.699,"y":0.29},"setas":[{"id":"s1","para":"c9","yaw":149.2,"dist":4,"alt":0.517},{"id":"s2","para":"c14","yaw":16.2,"dist":4,"alt":0.962},{"id":"s3","para":"c12","yaw":-47.1,"dist":2.5,"alt":1.103}],"pontos":[],"previa":"panos/c13-1k.jpg"},{"id":"c14","nome":"Banho Master Final03 R2 Refinada V4","arquivo":"panos/c14.jpg","w":2560,"h":1280,"norte":145.7,"vista":{"yaw":20,"pitch":-8,"fov":110},"planta":{"x":0.839,"y":0.414},"setas":[{"id":"s1","para":"c13","yaw":165.8,"dist":1.7,"alt":1.083}],"pontos":[],"previa":"panos/c14-1k.jpg"},{"id":"c15","nome":"Suíte 02 Final03 R2 Refinada V4","arquivo":"panos/c15.jpg","w":2560,"h":1280,"norte":160.5,"vista":{"yaw":0,"pitch":-8,"fov":110},"planta":{"x":0.688,"y":0.611},"setas":[{"id":"s1","para":"c9","yaw":145.3,"dist":4,"alt":0.709},{"id":"s2","para":"c16","yaw":-96,"dist":3}],"pontos":[],"previa":"panos/c15-1k.jpg"},{"id":"c16","nome":"Banho 02 Final03 R2 Refinada V4","arquivo":"panos/c16.jpg","w":2560,"h":1280,"norte":101,"vista":{"yaw":-30,"pitch":-8,"fov":110},"planta":{"x":0.782,"y":0.497},"setas":[{"id":"s1","para":"c15","yaw":118.5,"dist":1.6,"alt":0.926}],"pontos":[],"previa":"panos/c16-1k.jpg"}]},"base":"","logo":"midia/logo.png"};</script>
+<script>window.TOUR_ARQUIVOS=null;const DADOS={"tour":{"nome":"Zabaleta Milano Final 03","inicial":"c5","planta":{"arquivo":"midia/planta-final-03-p42-aadb1786.jpg","w":2356,"h":2356},"config":{"whatsapp":"","mensagem":"","autogiro":false,"logo":true,"menu":false,"alturaCamera":1.6,"estiloSeta":"frente","passagem":"caminhar"},"cenas":[{"id":"c5","nome":"Cozinha Gourmet Final03 R2 Refinada V4","arquivo":"panos/c5.jpg","w":2560,"h":1280,"norte":116.6,"vista":{"yaw":-100.1,"pitch":-9.106,"fov":110},"planta":{"x":0.507,"y":0.688},"setas":[{"id":"s1","para":"c8","yaw":153.9,"dist":3,"alt":1.005},{"id":"s2","para":"c18","yaw":-134,"dist":3.5,"alt":1.104},{"id":"s3","para":"c6","yaw":-0.1,"dist":3.5,"alt":1.081},{"id":"s4","para":"c9","yaw":-50.7,"dist":8,"alt":0.431}],"pontos":[],"previa":"panos/c5-1k.jpg"},{"id":"c18","nome":"Sala Integrada Final03 R2 Refinada V4","arquivo":"panos/c18.jpg","w":2560,"h":1280,"norte":111.5,"vista":{"yaw":-40,"pitch":-8,"fov":110},"planta":{"x":0.336,"y":0.455},"setas":[{"id":"s1","para":"c5","yaw":28.4,"dist":5,"alt":1.023},{"id":"s2","para":"c17","yaw":-105,"dist":2.5,"alt":1.123},{"id":"s3","para":"c6","yaw":11.6,"dist":12,"alt":1.047}],"pontos":[],"previa":"panos/c18-1k.jpg"},{"id":"c6","nome":"Eletrodomesticos Final03 R2 Refinada V4","arquivo":"panos/c6.jpg","w":2560,"h":1280,"norte":76.7,"vista":{"yaw":-20,"pitch":-8,"fov":110},"planta":{"x":0.481,"y":0.776},"setas":[{"id":"s1","para":"c5","yaw":-106.4,"dist":2.5,"alt":0.964},{"id":"s2","para":"c7","yaw":139.3,"dist":3.5,"alt":0.634},{"id":"s3","para":"c18","yaw":-93.4,"dist":12,"alt":0.578}],"pontos":[],"previa":"panos/c6-1k.jpg"},{"id":"c7","nome":"Lavanderia Final03 R2 Refinada V4","arquivo":"panos/c7.jpg","w":2560,"h":1280,"norte":168.7,"vista":{"yaw":0,"pitch":-8,"fov":110},"planta":{"x":0.481,"y":0.911},"setas":[{"id":"s1","para":"c6","yaw":-168.7,"dist":2.5,"alt":0.914}],"pontos":[],"previa":"panos/c7-1k.jpg"},{"id":"c17","nome":"Varanda Mesa Final03 R2 Refinada V4","arquivo":"panos/c17.jpg","w":2560,"h":1280,"norte":-122.2,"vista":{"yaw":20,"pitch":-8,"fov":110},"planta":{"x":0.238,"y":0.29},"setas":[{"id":"s1","para":"c18","yaw":-51.4,"dist":2.5,"alt":1.111},{"id":"s2","para":"c10","yaw":175.1,"dist":7.96}],"pontos":[],"previa":"panos/c17-1k.jpg"},{"id":"c8","nome":"Lavabo Final03 R2 Refinada V4","arquivo":"panos/c8.jpg","w":2560,"h":1280,"norte":172.1,"vista":{"yaw":0,"pitch":-8,"fov":110},"planta":{"x":0.212,"y":0.668},"setas":[{"id":"s1","para":"c5","yaw":-78.2,"dist":1.5,"alt":0.844}],"pontos":[],"previa":"panos/c8-1k.jpg"},{"id":"c9","nome":"Circulacao Final03 R2 Refinada V4","arquivo":"panos/c9.jpg","w":2560,"h":1280,"norte":29.5,"vista":{"yaw":0,"pitch":-8,"fov":110},"planta":{"x":0.595,"y":0.445},"setas":[{"id":"s1","para":"c5","yaw":-175,"dist":4},{"id":"s2","para":"c10","yaw":-22,"dist":3},{"id":"s3","para":"c15","yaw":25,"dist":3},{"id":"s4","para":"c13","yaw":2.7,"dist":5,"alt":0.872}],"pontos":[],"previa":"panos/c9-1k.jpg"},{"id":"c10","nome":"Suíte 01 Final03 R2 Refinada V4","arquivo":"panos/c10.jpg","w":2560,"h":1280,"norte":-20.7,"vista":{"yaw":5,"pitch":-8,"fov":110},"planta":{"x":0.45,"y":0.29},"setas":[{"id":"s1","para":"c9","yaw":142.4,"dist":4,"alt":0.956},{"id":"s2","para":"c11","yaw":123.5,"dist":2.5,"alt":1.057},{"id":"s3","para":"c17","yaw":-37.3,"dist":11.369,"alt":0.1}],"pontos":[],"previa":"panos/c10-1k.jpg"},{"id":"c11","nome":"Banho 01 Final03 R2 Refinada V4","arquivo":"panos/c11.jpg","w":2560,"h":1280,"norte":132.5,"vista":{"yaw":10,"pitch":-8,"fov":110},"planta":{"x":0.575,"y":0.357},"setas":[{"id":"s1","para":"c10","yaw":165.7,"dist":2,"alt":0.797}],"pontos":[],"previa":"panos/c11-1k.jpg"},{"id":"c12","nome":"Suíte Master Final03 R2 Refinada V4","arquivo":"panos/c12.jpg","w":2560,"h":1280,"norte":4.4,"vista":{"yaw":15,"pitch":-8,"fov":110},"planta":{"x":0.585,"y":0.15},"setas":[{"id":"s1","para":"c13","yaw":136.4,"dist":4,"alt":1.128}],"pontos":[],"previa":"panos/c12-1k.jpg"},{"id":"c13","nome":"Closet Final03 R2 Refinada V4","arquivo":"panos/c13.jpg","w":2560,"h":1280,"norte":63,"vista":{"yaw":10,"pitch":-8,"fov":110},"planta":{"x":0.699,"y":0.29},"setas":[{"id":"s1","para":"c9","yaw":149.2,"dist":4,"alt":0.517},{"id":"s2","para":"c14","yaw":16.2,"dist":4,"alt":0.962},{"id":"s3","para":"c12","yaw":-47.1,"dist":2.5,"alt":1.103}],"pontos":[],"previa":"panos/c13-1k.jpg"},{"id":"c14","nome":"Banho Master Final03 R2 Refinada V4","arquivo":"panos/c14.jpg","w":2560,"h":1280,"norte":145.7,"vista":{"yaw":20,"pitch":-8,"fov":110},"planta":{"x":0.839,"y":0.414},"setas":[{"id":"s1","para":"c13","yaw":165.8,"dist":1.7,"alt":1.083}],"pontos":[],"previa":"panos/c14-1k.jpg"},{"id":"c15","nome":"Suíte 02 Final03 R2 Refinada V4","arquivo":"panos/c15.jpg","w":2560,"h":1280,"norte":160.5,"vista":{"yaw":0,"pitch":-8,"fov":110},"planta":{"x":0.688,"y":0.611},"setas":[{"id":"s1","para":"c9","yaw":145.3,"dist":4,"alt":0.709},{"id":"s2","para":"c16","yaw":-96,"dist":3}],"pontos":[],"previa":"panos/c15-1k.jpg"},{"id":"c16","nome":"Banho 02 Final03 R2 Refinada V4","arquivo":"panos/c16.jpg","w":2560,"h":1280,"norte":101,"vista":{"yaw":-30,"pitch":-8,"fov":110},"planta":{"x":0.782,"y":0.497},"setas":[{"id":"s1","para":"c15","yaw":118.5,"dist":1.6,"alt":0.926}],"pontos":[],"previa":"panos/c16-1k.jpg"}]},"base":"","logo":"midia/logo.png"};</script>
 <script>// Visor 360 em WebGL, sem dependências. Usado no editor e no tour publicado.
 ;(() => {
 const R = Math.PI / 180, lim = (v, a, b) => Math.min(b, Math.max(a, v)), ang = a => ((a + 180) % 360 + 360) % 360 - 180
@@ -183,8 +186,12 @@ class Visor {
 
   // ── dados ──
   carregar(tour) {
+    const antes = new Map((this.tour?.cenas || []).map(c => [c.id, c.arquivo]))
     this.tour = tour; this.pintarChao()
-    if (this.cena) { const c = tour.cenas.find(c => c.id === this.cena.id); if (c) { this.cena = c; this.marcas() } else { this.cena = null } }
+    // foto trocada no mesmo ambiente: joga fora a imagem antiga
+    const trocou = c => antes.has(c.id) && antes.get(c.id) !== c.arquivo
+    for (const c of tour.cenas.filter(trocou)) for (const m of [this.texturas, this.previas]) { m.get(c.id)?.then(t => this.gl.deleteTexture(t), () => {}); m.delete(c.id) }
+    if (this.cena) { const c = tour.cenas.find(c => c.id === this.cena.id); if (c) { this.cena = c; this.marcas(); if (trocou(c)) this.ir(c.id, { ...this.vista, corte: true }) } else { this.cena = null } }
   }
   // ── logo no chão ── vira um disco de 512 px que o desenho da foto cola no piso, junto com a perspectiva
   async pintarChao() {
@@ -381,6 +388,12 @@ class Visor {
       const b = document.createElement('button'); b.type = 'button'; b.className = 'v-parada'; b.textContent = i + 1; b.setAttribute('aria-label', `Parada ${i + 1}`); this.camada.append(b)
       const it = { tipo: 'parada', dado: p, b, n: i }; this.ligarMarca(it, [b]); this.itens.push(it)
     })
+    // de onde sai cada som, só no editor
+    for (const s of this.mostrarSons ? this.tour.sons || [] : []) {
+      if (s.cena !== this.cena.id) continue
+      const b = document.createElement('button'), n = document.createElement('span'); b.type = 'button'; b.className = 'v-ponto v-som v-cor-marca v-anim-onda'; b.innerHTML = desenho('audio'); n.textContent = s.nome; b.setAttribute('aria-label', 'Som: ' + s.nome); b.append(n); this.camada.append(b)
+      const it = { tipo: 'som', dado: s, b }; this.ligarMarca(it, [b]); this.itens.push(it)
+    }
     this.sujo = true
   }
   estilo(s) { const e = s.estilo || this.tour.config?.estiloSeta; return ESTILOS[e] ? e : 'frente' }
@@ -606,6 +619,96 @@ class Passeio {
   }
 }
 
+// ── som com lugar ── mesma conta do núcleo: o som anda pelas portas, não atravessa parede
+function caminhoDoSom(t, som) {
+  const r = { [som.cena]: { m: som.dist, yaw: som.yaw } }, feito = new Set(), seta = (a, b) => a.setas.find(s => s.para === b.id)
+  for (;;) {
+    const id = Object.keys(r).filter(k => !feito.has(k)).sort((a, b) => r[a].m - r[b].m)[0]; if (!id) return r
+    feito.add(id); const y = t.cenas.find(c => c.id === id); if (!y) continue
+    for (const x of t.cenas) {
+      const vai = seta(x, y), vem = seta(y, x); if (x === y || (!vai && !vem)) continue
+      const porta = vem || vai, lado = id !== som.cena ? r[id].m + porta.dist : vem ? Math.sqrt(Math.max(0, porta.dist ** 2 + som.dist ** 2 - 2 * porta.dist * som.dist * Math.cos((porta.yaw - som.yaw) * R))) : som.dist
+      const m = lado + (vai || vem).dist
+      if (!r[x.id] || m < r[x.id].m) r[x.id] = { m, yaw: vai ? vai.yaw : null }
+    }
+  }
+}
+const forcaDoSom = (som, id, m) => m === undefined || (som.ouvem && !som.ouvem.includes(id)) ? 0 : Math.max(0, 1 - m / som.alcance) ** 1.5 * som.volume / 100
+// Junta o fim com o começo em fusão, para o som repetir sem tranco.
+function emenda(ctx, b) {
+  const x = Math.floor(Math.min(1.5, b.duration * .2) * b.sampleRate), n = b.length - x, r = ctx.createBuffer(b.numberOfChannels, n, b.sampleRate)
+  for (let c = 0; c < b.numberOfChannels; c++) {
+    const de = b.getChannelData(c), para = r.getChannelData(c); para.set(de.subarray(0, n))
+    for (let i = 0; i < x; i++) { const k = i / x * Math.PI / 2; para[i] = de[i] * Math.sin(k) + de[n + i] * Math.cos(k) }
+  }
+  return r
+}
+// Sons que saem de um ponto do tour. O volume acompanha a distância enquanto a pessoa caminha, e o lado acompanha o olhar.
+const LONGO = 90
+class SomNoLugar {
+  constructor(visor, url) {
+    this.v = visor; this.url = url; this.vozes = new Map(); this.ligado = false; this.quieto = false; this.baixo = false
+    visor.on('cena', () => this.atualizar(visor.trans ? visor.trans.dur / 1000 : .6)).on('olhou', () => this.virar())
+  }
+  ligar(s) {
+    this.ligado = s; if (s && !this.v.tour?.sons?.length) return
+    if (s && !this.ctx) {
+      // no iPhone, toca mesmo com a chave lateral no silencioso, como um vídeo
+      try { if (navigator.audioSession) navigator.audioSession.type = 'playback' } catch {}
+      this.ctx = new (window.AudioContext || window.webkitAudioContext)(); this.mestre = this.ctx.createGain(); this.mestre.gain.value = this.baixo ? .3 : 1; this.mestre.connect(this.ctx.destination)
+    }
+    if (!this.ctx) return
+    if (s) {
+      if (!this.quieto) this.ctx.resume()
+      // música longa toca em fluxo, e o iPhone só libera o que começou dentro do toque
+      for (const x of this.v.tour.sons) if (x.segundos >= LONGO) this.voz(x)
+    }
+    this.atualizar(.8)
+  }
+  rampa(p, alvo, seg) { const t = this.ctx.currentTime, v = p.value; p.cancelScheduledValues(t); p.setValueAtTime(v, t); p.linearRampToValueAtTime(alvo, t + seg) }
+  abaixar(s) { if (s === this.baixo) return; this.baixo = s; if (this.ctx) this.rampa(this.mestre.gain, s ? .3 : 1, .6) }
+  segurar(s) { this.quieto = s; if (!this.ctx) return; for (const z of this.vozes.values()) if (z.el) s ? z.el.pause() : z.alvo && z.el.play().catch(() => {}); s ? this.ctx.suspend() : this.ctx.resume() }
+  voz(s) {
+    const ja = this.vozes.get(s.id); if (ja?.arquivo === s.arquivo) return ja
+    if (ja) this.soltar(s.id)
+    const c = this.ctx, z = { arquivo: s.arquivo, alvo: 0, ganho: c.createGain(), lado: c.createStereoPanner?.() || c.createGain() }
+    z.ganho.gain.value = 0; z.ganho.connect(z.lado); z.lado.connect(this.mestre); this.vozes.set(s.id, z)
+    let u = this.url(s.arquivo)
+    if (s.segundos >= LONGO) {
+      if (u.startsWith('data:')) { const b = atob(u.slice(u.indexOf(',') + 1)), a = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); u = z.blob = URL.createObjectURL(new Blob([a], { type: 'audio/mpeg' })) }
+      z.el = new Audio(u); z.el.loop = true; c.createMediaElementSource(z.el).connect(z.ganho)
+      z.el.play().then(() => { if (!z.alvo || this.quieto || !this.ligado) z.el.pause() }, () => {})
+    } else {
+      fetch(u).then(r => { if (!r.ok) throw 0; return r.arrayBuffer() }).then(b => new Promise((ok, ruim) => c.decodeAudioData(b, ok, ruim))).then(b => {
+        if (this.vozes.get(s.id) !== z) return
+        z.fonte = c.createBufferSource(); z.fonte.buffer = emenda(c, b); z.fonte.loop = true; z.fonte.connect(z.ganho); z.fonte.start()
+        z.ganho.gain.cancelScheduledValues(c.currentTime); z.ganho.gain.setValueAtTime(0, c.currentTime); this.rampa(z.ganho.gain, z.alvo, .8)
+      }).catch(() => { if (this.vozes.get(s.id) === z) this.vozes.delete(s.id) })
+    }
+    return z
+  }
+  soltar(id) { const z = this.vozes.get(id); if (!z) return; clearTimeout(z.fim); this.vozes.delete(id); try { z.fonte?.stop() } catch {} z.el?.pause(); if (z.blob) URL.revokeObjectURL(z.blob); z.lado.disconnect() }
+  atualizar(seg = .15) {
+    if (!this.ctx) { if (this.ligado && this.v.tour?.sons?.length) this.ligar(true); return }
+    const t = this.v.tour, id = this.v.cena?.id, sons = t.sons || []
+    for (const k of [...this.vozes.keys()]) if (!sons.some(s => s.id === k)) this.soltar(k)
+    for (const s of sons) {
+      const d = caminhoDoSom(t, s)[id], f = this.ligado ? forcaDoSom(s, id, d?.m) : 0
+      if (!f && !this.vozes.has(s.id)) continue
+      const z = this.voz(s); z.alvo = f; z.de = d; clearTimeout(z.fim); this.rampa(z.ganho.gain, f, seg)
+      if (f) { if (z.el && !this.quieto) z.el.play().catch(() => {}) }
+      // fora do alcance: some e para de gastar bateria
+      else z.fim = setTimeout(() => { if (z.alvo) return; z.el ? z.el.pause() : this.soltar(s.id) }, seg * 1000 + 300)
+    }
+    this.virar()
+  }
+  virar() {
+    if (!this.ctx || !this.ligado) return
+    const y = (this.v.vendo || this.v.vista).yaw
+    for (const z of this.vozes.values()) if (z.lado.pan && z.de) z.lado.pan.setTargetAtTime(z.de.yaw == null ? 0 : Math.sin((z.de.yaw - y) * R) * .75 * Math.min(1, z.de.m / 1.5), this.ctx.currentTime, .08)
+  }
+}
+
 // Música de fundo e narração de cada ambiente. O navegador só libera som depois de um toque da pessoa.
 const MUDO = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA='
 class Som {
@@ -614,12 +717,14 @@ class Som {
     this.musica = new Audio(); this.musica.loop = true; this.musica.preload = 'none'; this.voz = new Audio()
     const fim = () => { this.falando = false; this.ponto = null; this.op.tocou?.(null); this.volume() }
     for (const e of ['ended', 'error']) this.voz.addEventListener(e, fim)
+    this.lugares = new SomNoLugar(visor, url)
     visor.on('cena', c => this.narrar(c))
     document.addEventListener('visibilitychange', () => this.segurar('aba', document.hidden))
   }
-  get tem() { const t = this.v.tour; return !!t.musica || t.cenas.some(c => c.narracao) }
+  get tem() { const t = this.v.tour; return !!t.musica || !!t.sons?.length || t.cenas.some(c => c.narracao) }
   // abaixa a música enquanto alguém fala. No iPhone o volume é só do aparelho, então ela para e volta
   volume() {
+    this.lugares.abaixar(this.falando)
     const t = this.v.tour.musica; if (!t || !this.ligado || this.preso?.size) return
     const alvo = t.volume / 100 * (this.falando ? .25 : 1), m = this.musica; clearInterval(this.rampa)
     m.volume = .5; const fixo = m.volume !== .5; if (fixo) { this.falando ? m.pause() : m.play().catch(() => {}); return }
@@ -628,7 +733,7 @@ class Som {
   }
   ligar(s) {
     if (s === this.ligado) return
-    this.ligado = s; this.op.mudou?.(s); clearInterval(this.rampa)
+    this.ligado = s; this.op.mudou?.(s); clearInterval(this.rampa); this.lugares.ligar(s)
     if (!s) { this.musica.pause(); this.calar(); return }
     const t = this.v.tour.musica
     if (t) { const u = this.url(t.arquivo); if (this.mus !== u) this.musica.src = this.mus = u; this.agora = 0; this.musica.volume = 0; this.musica.play().catch(() => {}) }
@@ -649,6 +754,7 @@ class Som {
   // segura tudo enquanto um vídeo está aberto, a aba está escondida ou o passeio está pausado
   segurar(quem, s) {
     this.preso ||= new Set(); const antes = this.preso.size; s ? this.preso.add(quem) : this.preso.delete(quem); if (!!antes === !!this.preso.size) return
+    this.lugares.segurar(!!this.preso.size)
     if (this.preso.size) { clearInterval(this.rampa); this.musica.pause(); this.voz.pause() } else { if (this.falando) this.voz.play().catch(() => {}); if (this.ligado && this.v.tour.musica) { this.musica.play().catch(() => {}); this.volume() } }
   }
 }
@@ -659,6 +765,7 @@ class Planta {
     this.el = el; this.v = visor; this.op = op; el.classList.add('planta')
     this.im = new Image(); this.im.alt = 'Planta baixa'; this.im.draggable = false; this.radar = document.createElement('i'); this.radar.className = 'p-radar'
     this.quadro = document.createElement('div'); this.quadro.className = 'p-quadro'; this.quadro.append(this.im, this.radar); el.append(this.quadro)
+    if (!op.editar) { this.leg = document.createElement('p'); this.leg.className = 'p-nome'; el.append(this.leg) }
     visor.on('olhou', () => this.apontar()).on('cena', () => this.desenhar())
     if (op.editar) {
       this.quadro.addEventListener('click', e => {
@@ -685,8 +792,8 @@ class Planta {
       const b = document.createElement('button'); b.type = 'button'; b.title = c.nome; b.setAttribute('aria-label', 'Ir para ' + c.nome)
       b.style.left = c.planta.x * 100 + '%'; b.style.top = c.planta.y * 100 + '%'
       if (c.id === this.v.cena?.id) { b.className = 'ativo'; this.ativo = b }
+      b.textContent = i + 1
       if (this.op.editar) {
-        b.textContent = i + 1
         b.addEventListener('pointerdown', e => {
           b.setPointerCapture(e.pointerId); const i0 = [e.clientX, e.clientY]; let mexeu = false
           const mv = m => { if (!mexeu && Math.hypot(m.clientX - i0[0], m.clientY - i0[1]) < 4) return; mexeu = true; c.planta = this.lugar(m); b.style.left = c.planta.x * 100 + '%'; b.style.top = c.planta.y * 100 + '%'; this.apontar() }
@@ -694,10 +801,38 @@ class Planta {
           b.addEventListener('pointermove', mv); b.addEventListener('pointerup', up)
         })
         b.addEventListener('keydown', e => { if (e.key === 'Enter') this.v.ir(c.id) })
-      } else b.addEventListener('click', () => { this.v.ir(c.id); this.op.foi?.() })
+      } else {
+        b.addEventListener('click', () => { this.v.ir(c.id); this.op.foi?.() })
+        for (const e of ['pointerenter', 'focus']) b.addEventListener(e, () => { this.leg.textContent = c.nome })
+        for (const e of ['pointerleave', 'blur']) b.addEventListener(e, () => { this.leg.textContent = this.v.cena?.nome || '' })
+      }
       this.quadro.append(b)
     })
+    if (this.leg) this.leg.textContent = this.v.cena?.nome || ''
+    this.ondas()
     this.apontar()
+  }
+  // Quantos metros tem a largura da planta, pela distância das setas. É estimativa: serve para desenhar o alcance.
+  metros() {
+    const t = this.v.tour, w = t.planta.w, h = t.planta.h, r = []
+    for (const a of t.cenas) for (const s of a.setas) {
+      const b = t.cenas.find(c => c.id === s.para), v = b?.setas.find(x => x.para === a.id); if (!v || !a.planta || !b.planta) continue
+      const d = Math.hypot(a.planta.x - b.planta.x, (a.planta.y - b.planta.y) * h / w); if (d > .01) r.push((s.dist + v.dist) / d)
+    }
+    return r.sort((a, b) => a - b)[r.length >> 1] || 0
+  }
+  // alcance de cada som em cima da planta, só no editor
+  ondas() {
+    this.onda?.remove(); this.onda = null; const t = this.v.tour; if (!this.v.mostrarSons || !t.planta) return
+    const l = this.metros(), k = t.planta.w / t.planta.h; if (!l) return
+    this.onda = document.createElement('div'); this.onda.className = 'p-ondas'
+    for (const s of t.sons || []) {
+      const c = t.cenas.find(c => c.id === s.cena); if (!c?.planta) continue
+      const a = ((c.norte || 0) + s.yaw) * R, d = c.norte == null ? 0 : s.dist / l, i = document.createElement('i')
+      i.style.left = (c.planta.x + Math.sin(a) * d) * 100 + '%'; i.style.top = (c.planta.y - Math.cos(a) * d * k) * 100 + '%'; i.style.width = s.alcance * 2 / l * 100 + '%'
+      i.classList.toggle('sel', this.v.selecao === s.id); this.onda.append(i)
+    }
+    this.im.after(this.onda)
   }
   apontar() {
     const c = this.v.cena, ok = c?.planta && (c.norte != null || this.op.editar); this.radar.hidden = !ok; if (!ok) return
@@ -706,7 +841,7 @@ class Planta {
     this.radar.style.transform = `translate(-50%,-50%) rotate(${(c.norte || 0) + this.v.vista.yaw}deg)`
   }
 }
-window.Visor = Visor; window.Planta = Planta; window.angulo = ang; window.ESTILOS_SETA = ESTILOS; window.BICO_SETA = BICO; window.Passeio = Passeio; window.Som = Som; window.ICONES_PONTO = ICONES; window.desenhoIcone = desenho
+window.Visor = Visor; window.Planta = Planta; window.angulo = ang; window.ESTILOS_SETA = ESTILOS; window.BICO_SETA = BICO; window.Passeio = Passeio; window.Som = Som; window.SomNoLugar = SomNoLugar; window.caminhoDoSom = caminhoDoSom; window.forcaDoSom = forcaDoSom; window.ICONES_PONTO = ICONES; window.desenhoIcone = desenho
 })()
 </script>
 <script>
